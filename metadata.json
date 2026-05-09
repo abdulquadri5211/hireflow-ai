@@ -1,0 +1,6 @@
+{
+  "name": "HireFlow AI",
+  "description": "Professional AI-powered job application automation platform with resume optimization, automated workflows, and job tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["AI Resume Parsing", "ATS Optimization", "Automated Workflows"]
+}

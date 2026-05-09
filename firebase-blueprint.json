@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user profile information and app preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "targetRoles": { "type": "array", "items": { "type": "string" } },
+        "experienceSummary": { "type": "string" },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Resume": {
+      "title": "Resume",
+      "description": "Stores user resumes and their optimized versions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "content": { "type": "string", "description": "Markdown text of the resume" },
+        "isOptimized": { "type": "boolean" },
+        "targetJobTitle": { "type": "string" },
+        "atsScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content"]
+    },
+    "JobApplication": {
+      "title": "Job Application",
+      "description": "Tracks the status of a job application.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "company": { "type": "string" },
+        "source": { "type": "string", "enum": ["LinkedIn", "Indeed", "Glassdoor", "Other"] },
+        "status": { "type": "string", "enum": ["Found", "Optimizing", "Applied", "Interviewing", "Offer", "Rejected"] },
+        "resumeId": { "type": "string" },
+        "coverLetter": { "type": "string" },
+        "jobDescription": { "type": "string" },
+        "appliedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "jobTitle", "company"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data."
+    },
+    "/users/{userId}/resumes/{resumeId}": {
+      "schema": "Resume",
+      "description": "User resumes."
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": "JobApplication",
+      "description": "Job application tracking."
+    }
+  }
+}
